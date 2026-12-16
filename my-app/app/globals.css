@@ -54,3 +54,70 @@ body {
     visibility: hidden;
   }
 }
+
+/* Long-form text on the legal pages (LegalPage.tsx). */
+.legal {
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--snow) 82%, transparent);
+  font-weight: 300;
+}
+.legal > * + * {
+  margin-top: 1rem;
+}
+.legal h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--snow);
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+.legal strong {
+  font-weight: 600;
+  color: var(--snow);
+}
+.legal ul {
+  list-style: none;
+  padding-left: 0;
+}
+.legal ul > li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.legal ul > li + li {
+  margin-top: 0.4rem;
+}
+.legal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--mint);
+}
+.legal a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--mint) 40%, transparent);
+  text-underline-offset: 4px;
+}
+.legal a:hover {
+  text-decoration-color: var(--mint);
+}
+.legal .note {
+  border-left: 2px solid var(--lavender);
+  padding-left: 1rem;
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--snow) 65%, transparent);
+}

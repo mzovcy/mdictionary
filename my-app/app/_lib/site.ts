@@ -1,6 +1,3 @@
-// Central place for product copy and outbound links.
-// Replace the placeholder URLs with your real ones before shipping.
-
 export const PRODUCT_NAME = "MDictionary";
 
 export const LINKS = {
@@ -9,6 +6,15 @@ export const LINKS = {
   // Secondary store links.
   appStore: "https://apps.apple.com/app/id0000000000",
   googlePlay: "https://play.google.com/store/apps/details?id=com.example.mdictionary",
+} as const;
+
+export const LEGAL = {
+  owner: "mykhaylo zhovkevych",
+  address: "[St. Gallen, Switzerland]",
+  country: "[Switzerland]",
+  contactEmail: "mzovkevic@gmail.com",
+  deletionEndpoint: "https://mydictionary-7qll.onrender.com/api/auth/delete-account",
+  effectiveDate: "16 December 2026",
 } as const;
 
 export const SAMPLE_WORDS = [

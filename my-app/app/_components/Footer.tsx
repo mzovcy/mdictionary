@@ -1,24 +1,35 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, reveal, REDUCED_MOTION_OK } from "../_lib/gsap";
 import { LINKS, PRODUCT_NAME } from "../_lib/site";
 import StoreBadges from "./StoreBadges";
 
-const NOTE_COLUMNS = [
-  {
-    title: "Product",
-    items: ["Release notes", "Roadmap", "System requirements", "Changelog"],
-  },
+type NoteLink = { label: string; href: string; download?: boolean };
+
+const NOTE_COLUMNS: { title: string; items: NoteLink[] }[] = [
   {
     title: "Resources",
-    items: ["Help center", "Keyboard shortcuts", "Dictionary sources", "API (beta)"],
+    items: [
+      { label: "Help center", href: "#" },
+      { label: "Keyboard shortcuts", href: "#" },
+      { label: "Dictionary sources", href: "/sources" },
+      { label: "Download for desktop", href: LINKS.download, download: true },
+    ],
   },
   {
     title: "Legal",
-    items: ["Privacy policy", "Terms of use", "Licenses", "Cookie settings"],
+    items: [
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of use", href: "/terms" },
+      { label: "Licenses", href: "/licenses" },
+      { label: "Delete account", href: "/delete-account" },
+    ],
   },
 ];
+
+const linkClass = "text-snow/75 transition-colors hover:text-mint";
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null);
@@ -59,43 +70,19 @@ export default function Footer() {
           </h2>
           <p className="mt-8 max-w-md text-lg font-light text-snow/70">
             Get {PRODUCT_NAME} on your phone from your favourite store, or
-            download it for desktop. Lorem ipsum dolor sit amet.
+            download it for desktop.
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <StoreBadges />
-          <a
-            href={LINKS.download}
-            download
-            className="w-fit text-sm text-snow/60 underline decoration-snow/30 underline-offset-4 transition-colors hover:text-mint"
-          >
-            or download for desktop
-          </a>
-        </div>
+        
       </div>
 
       <div className="mx-auto mt-24 w-full max-w-6xl">
         <div data-foot="cols" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div data-foot="col">
             <p className="text-xl font-bold">{PRODUCT_NAME}</p>
-            <p className="mt-3 max-w-xs text-sm text-snow/55">
-              Notes: definitions shown on this page are sample content. Store
-              links open in a new tab and redirect to the Apple App Store and
-              Google Play respectively.
-            </p>
-            <ul className="mt-4 space-y-1 text-sm">
-              <li>
-                <a href={LINKS.appStore} target="_blank" rel="noopener noreferrer" className="text-snow/75 transition-colors hover:text-mint">
-                  App Store ↗
-                </a>
-              </li>
-              <li>
-                <a href={LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="text-snow/75 transition-colors hover:text-mint">
-                  Google Play ↗
-                </a>
-              </li>
-            </ul>
+            <p className="mt-3 max-w-xs text-sm text-snow/55" />
+            <StoreBadges />
           </div>
 
           {NOTE_COLUMNS.map((col) => (
@@ -103,10 +90,16 @@ export default function Footer() {
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-lavender">{col.title}</p>
               <ul className="mt-4 space-y-2">
                 {col.items.map((item) => (
-                  <li key={item}>
-                    <a href="#" className="text-snow/75 transition-colors hover:text-mint">
-                      {item}
-                    </a>
+                  <li key={item.label}>
+                    {item.href.startsWith("/") && !item.download ? (
+                      <Link href={item.href} className={linkClass}>
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <a href={item.href} download={item.download} className={linkClass}>
+                        {item.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

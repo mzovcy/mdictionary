@@ -5,9 +5,9 @@ import { gsap, useGSAP, reveal, REDUCED_MOTION_OK } from "../_lib/gsap";
 import { SAMPLE_WORDS } from "../_lib/site";
 
 const STEPS = [
-  { title: "Download", body: "Grab the app from the App Store or Google Play. It takes under a minute. Lorem ipsum dolor sit amet." },
-  { title: "Pick languages", body: "Choose the dictionaries you need; they sync once and stay offline. Consectetur adipiscing elit." },
-  { title: "Look anything up", body: "Type, paste, or point your camera at text. Sed do eiusmod tempor incididunt ut labore." },
+  { title: "Download", body: "Grab the app from the App Store or Google Play. It takes under a minute." },
+  { title: "Pick dictionaries", body: "Choose the dictionaries you need; they sync once and stay offline." },
+  { title: "Look anything up", body: "Type newely created or existing entry from your or picked dictionaries, and repeat as you feel like." },
 ];
 
 export default function HowItWorks() {

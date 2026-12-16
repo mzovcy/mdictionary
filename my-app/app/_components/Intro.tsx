@@ -28,7 +28,7 @@ export default function Intro() {
       const markOut = gsap.to("[data-intro='mark-wrap']", {
         yPercent: -180,
         autoAlpha: 0,
-        duration: 0.35,
+        duration: 0.15,
         ease: "power2.out",
         paused: true,
       });
@@ -109,12 +109,9 @@ export default function Intro() {
             <p className="mt-3 text-lg font-light text-snow/80">
               The vocabulary of a person, language, or branch of knowledge.
               {` ${PRODUCT_NAME}`} gives you yours — save your words, play with
-              them and keep them for good. Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit.
+              them and keep them for good. 
             </p>
           </div>
-
-          
         </div>
 
         {/* App screenshots — the lower half overlays the next section. */}

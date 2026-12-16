@@ -7,22 +7,27 @@ const FEATURES = [
   {
     n: "01",
     title: "Works offline",
-    body: "The full dictionary lives on your device. No signal, no problem. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    body: "The full dictionary lives on your device. No signal, no problem.",
   },
   {
     n: "02",
     title: "Instant search",
-    body: "Results appear as you type, with fuzzy matching for half-remembered spellings. Sed do eiusmod tempor incididunt.",
+    body: "Results appear as you type, with fuzzy matching for half-remembered spellings.",
   },
   {
     n: "03",
-    title: "Pronunciation",
-    body: "Hear every entry spoken in multiple accents, with IPA notation alongside. Ut enim ad minim veniam, quis nostrud.",
+    title: "Themes",
+    body: "Choose from a variety of themes to customize your experience.",
   },
   {
     n: "04",
     title: "Word lists",
-    body: "Save words into collections and review them with spaced repetition. Duis aute irure dolor in reprehenderit.",
+    body: "Save words into collections that is categories and repeat them with spaced repetition.",
+  },
+  {
+    n: "05",
+    title: "Other online dictionaries",
+    body: "Search in-app with other online dictionaries such as Cambridge and Wiktionary.",
   },
 ];
 
@@ -66,8 +71,7 @@ export default function Features() {
             A dictionary that feels like a <span className="text-mint">game</span>, works like an app.
           </h2>
           <p className="mt-6 max-w-xl text-lg font-light text-snow/75">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-            posuere erat a ante venenatis dapibus posuere velit aliquet.
+            MDictionary is designed to be fast, fun and easy to use. It’s packed with features that help you learn new words and keep them in your organized.
           </p>
         </div>
 
