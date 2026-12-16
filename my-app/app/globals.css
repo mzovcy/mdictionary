@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Palette taken from the MDictionary store screenshots. */
+:root {
+  --forest: #0f3b2e; /* page background */
+  --forest-2: #164a3a; /* raised panels / alternate section */
+  --forest-3: #1e5a47; /* hover / borders */
+  --forest-deep: #0a2a20; /* footer */
+  --snow: #f2f6f4; /* main text on green */
+  --mint: #7ef0b4; /* highlight word / primary accent */
+  --lavender: #c9b8ff; /* eyebrow pills */
+  --lavender-ink: #22174a; /* text on lavender */
+  --violet: #7e66c4; /* app button colour */
+  --card: #f6f6f6; /* light "app screen" cards */
+  --card-ink: #141414;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-forest-3: var(--forest-3);
+  --color-forest-deep: var(--forest-deep);
+  --color-snow: var(--snow);
+  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-violet: var(--violet);
+  --color-card: var(--card);
+  --color-card-ink: var(--card-ink);
+  --color-background: var(--forest);
+  --color-foreground: var(--snow);
+  --font-sans: var(--font-saira);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--forest);
+  color: var(--snow);
+  font-family: var(--font-saira), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--forest-deep);
+}
+
+/* Hide the intro until GSAP has set its start state, so nothing flashes on load.
+   Only when motion is allowed; GSAP reveals it, <noscript> in layout.tsx is the fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="stage"] {
+    visibility: hidden;
+  }
+}
